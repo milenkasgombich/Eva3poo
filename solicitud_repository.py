@@ -166,3 +166,20 @@ class SolicitudRepository:
                 (solicitud_id,)
             )
             return [dict(row) for row in cursor.fetchall()]
+
+        def listar_por_estado(self, estado):
+            with self.db.get_connection() as conn:
+                cursor = conn.execute(
+                """
+                SELECT s.id, s.solicitante, s.descripcion, c.nombre AS categoria_nombre,
+                       s.fecha_creacion, s.prioridad, s.estado,
+                       u.nombre_completo AS responsable_nombre
+                FROM solicitudes s
+                JOIN categorias c ON s.categoria_id = c.id
+                LEFT JOIN usuarios u ON s.responsable_id = u.id
+                WHERE s.estado = ?
+                ORDER BY s.id ASC
+                """,
+                (estado,)
+            )
+            return [dict(row) for row in cursor.fetchall()]

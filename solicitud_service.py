@@ -1,4 +1,5 @@
 class SolicitudService:
+    ESTADOS_VALIDOS = ("Pendiente", "En proceso", "Resuelta", "Cerrada", "Cancelada")
     PRIORIDADES_VALIDAS = ("Baja", "Media", "Alta")
     TRANSICIONES_VALIDAS = {
         "Pendiente": ("En proceso",),
@@ -130,3 +131,13 @@ class SolicitudService:
         self._exigir_sesion()
         self.buscar_solicitud(solicitud_id)  # Verifica que el ID exista
         return self.solicitud_repo.obtener_historial(solicitud_id)
+
+    def obtener_por_estado(self, estado):
+        self._exigir_sesion()
+        estado = estado.strip().capitalize()
+
+        if estado not in self.ESTADOS_VALIDOS:
+            estados = ", ".join(self.ESTADOS_VALIDOS)
+            raise ValueError(f"Estado inválido. Opciones permitidas: {estados}.")
+
+        return self.solicitud_repo.listar_por_estado(estado)

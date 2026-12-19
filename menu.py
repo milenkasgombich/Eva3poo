@@ -241,6 +241,7 @@ class MenuConsola:
             print("6. Ver historial de una solicitud")
             print("7. Reporte: solicitudes pendientes")
             print("8. Reporte: resumen por estado")
+            print("9. Reporte: filtrar solicitudes por estado")
             print("0. Volver")
             opcion = input("Seleccione una opción: ").strip()
 
@@ -260,6 +261,8 @@ class MenuConsola:
                 self.opcion_reporte_pendientes()
             elif opcion == "8":
                 self.opcion_reporte_por_estado()
+            elif opcion == "9":
+                self.opcion_filtrar_por_estado()
             elif opcion == "0":
                 break
             else:
@@ -393,3 +396,24 @@ class MenuConsola:
         print("\n-- Reporte: Total por Estado --")
         for fila in resumen:
             print(f"  {fila['estado']}: {fila['total']}")
+
+    def opcion_filtrar_por_estado(self):
+        print("\n-- Filtrar Solicitudes por Estado --")
+        print("Estados: Pendiente | En proceso | Resuelta | Cerrada | Cancelada")
+        estado = input("Ingrese el estado a filtrar: ")
+
+        try:
+            solicitudes = self.solicitud_service.obtener_por_estado(estado)
+            if not solicitudes:
+                print(f"No hay solicitudes en estado '{estado.strip().capitalize()}'.")
+                return
+
+            for s in solicitudes:
+                responsable = s["responsable_nombre"] or "Sin asignar"
+                print(
+                    f"ID: {s['id']} | {s['solicitante']} | Cat: {s['categoria_nombre']} | "
+                    f"Prioridad: {s['prioridad']} | Estado: {s['estado']} | Resp: {responsable}\n"
+                    f"   Desc: {s['descripcion']} | Creada: {s['fecha_creacion']}"
+                )
+        except (ValueError, PermissionError) as error:
+            print(f"Error: {error}")
