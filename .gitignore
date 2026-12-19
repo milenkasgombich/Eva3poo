@@ -1,0 +1,20 @@
+# Archivos compilados y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Base de datos local SQLite (evita subir datos de prueba o cambios locales)
+*.db
+*.sqlite
+*.sqlite3
+
+# Configuración de editores / sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
